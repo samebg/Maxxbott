@@ -14,7 +14,7 @@ const colors = {
 };
 
 async function runTests() {
-    console.log(`${colors.blue}🧪 Starting automated tests...${colors.reset}\n`);
+    console.log(`${colors.blue}Starting automated tests...${colors.reset}\n`);
     
     let passed = 0;
     let failed = 0;
@@ -26,11 +26,11 @@ async function runTests() {
         const data = await res.json();
         assert(data.status === 'ok', 'Health check failed');
         assert(typeof data.activeConversations === 'number', 'Missing activeConversations');
-        console.log(`${colors.green}✅ Test 1: Health check passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 1: Health check passed${colors.reset}`);
         results.push({ test: 'Health Check', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 1: Health check failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 1: Health check failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Health Check', status: 'FAIL', error: error.message });
         failed++;
     }
@@ -50,11 +50,11 @@ async function runTests() {
         assert(data.success === true, 'Support mode failed');
         assert(data.response.length > 0, 'Empty response');
         assert(typeof data.response === 'string', 'Response not a string');
-        console.log(`${colors.green}✅ Test 2: Customer support response passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 2: Customer support response passed${colors.reset}`);
         results.push({ test: 'Customer Support', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 2: Customer support failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 2: Customer support failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Customer Support', status: 'FAIL', error: error.message });
         failed++;
     }
@@ -73,11 +73,11 @@ async function runTests() {
         const data = await res.json();
         assert(data.success === true, 'Study mode failed');
         assert(data.response.length > 0, 'Empty response');
-        console.log(`${colors.green}✅ Test 3: Study buddy response passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 3: Study buddy response passed${colors.reset}`);
         results.push({ test: 'Study Buddy', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 3: Study buddy failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 3: Study buddy failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Study Buddy', status: 'FAIL', error: error.message });
         failed++;
     }
@@ -96,11 +96,11 @@ async function runTests() {
         assert(res.status === 400, 'Should reject invalid mode with 400 status');
         const data = await res.json();
         assert(data.error, 'Should return error message');
-        console.log(`${colors.green}✅ Test 4: Invalid mode rejection passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 4: Invalid mode rejection passed${colors.reset}`);
         results.push({ test: 'Invalid Mode Rejection', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 4: Invalid mode test failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 4: Invalid mode test failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Invalid Mode Rejection', status: 'FAIL', error: error.message });
         failed++;
     }
@@ -116,11 +116,11 @@ async function runTests() {
             })
         });
         assert(res.status === 400, 'Should reject missing fields with 400 status');
-        console.log(`${colors.green}✅ Test 5: Missing fields validation passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 5: Missing fields validation passed${colors.reset}`);
         results.push({ test: 'Missing Fields Validation', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 5: Missing fields validation failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 5: Missing fields validation failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Missing Fields Validation', status: 'FAIL', error: error.message });
         failed++;
     }
@@ -137,11 +137,11 @@ async function runTests() {
             })
         });
         assert(res.status === 400, 'Should reject empty message');
-        console.log(`${colors.green}✅ Test 6: Empty message rejection passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 6: Empty message rejection passed${colors.reset}`);
         results.push({ test: 'Empty Message Rejection', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 6: Empty message rejection failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 6: Empty message rejection failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Empty Message Rejection', status: 'FAIL', error: error.message });
         failed++;
     }
@@ -176,11 +176,11 @@ async function runTests() {
         const data2 = await res2.json();
         assert(data2.success === true, 'Follow-up message failed');
         
-        console.log(`${colors.green}✅ Test 7: Conversation context passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 7: Conversation context passed${colors.reset}`);
         results.push({ test: 'Conversation Context', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 7: Conversation context failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 7: Conversation context failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Conversation Context', status: 'FAIL', error: error.message });
         failed++;
     }
@@ -194,11 +194,11 @@ async function runTests() {
         });
         const data = await res.json();
         assert(data.success === true, 'Clear failed');
-        console.log(`${colors.green}✅ Test 8: Clear conversation passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 8: Clear conversation passed${colors.reset}`);
         results.push({ test: 'Clear Conversation', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 8: Clear conversation failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 8: Clear conversation failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Clear Conversation', status: 'FAIL', error: error.message });
         failed++;
     }
@@ -233,11 +233,11 @@ async function runTests() {
         const data = await res.json();
         assert(data.success === true, 'Session isolation failed');
         
-        console.log(`${colors.green}✅ Test 9: Session isolation passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 9: Session isolation passed${colors.reset}`);
         results.push({ test: 'Session Isolation', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 9: Session isolation failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 9: Session isolation failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Session Isolation', status: 'FAIL', error: error.message });
         failed++;
     }
@@ -272,18 +272,18 @@ async function runTests() {
         const data2 = await res2.json();
         assert(data2.success === true, 'Study mode failed');
         
-        console.log(`${colors.green}✅ Test 10: Mode switching passed${colors.reset}`);
+        console.log(`${colors.green}PASS: Test 10: Mode switching passed${colors.reset}`);
         results.push({ test: 'Mode Switching', status: 'PASS' });
         passed++;
     } catch (error) {
-        console.log(`${colors.red}❌ Test 10: Mode switching failed - ${error.message}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Test 10: Mode switching failed - ${error.message}${colors.reset}`);
         results.push({ test: 'Mode Switching', status: 'FAIL', error: error.message });
         failed++;
     }
 
     // Print results summary
     console.log(`\n${colors.blue}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}`);
-    console.log(`${colors.blue}📊 Test Results Summary${colors.reset}`);
+    console.log(`${colors.blue}Test Results Summary${colors.reset}`);
     console.log(`${colors.blue}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}\n`);
     
     const total = passed + failed;
@@ -310,10 +310,10 @@ async function runTests() {
     
     // Final message
     if (failed === 0) {
-        console.log(`\n${colors.green}🎉 All tests passed!${colors.reset}`);
-        console.log(`${colors.green}✨ Your chatbot is working perfectly!${colors.reset}\n`);
+        console.log(`\n${colors.green}All tests passed!${colors.reset}`);
+        console.log(`${colors.green}Your chatbot is working perfectly!${colors.reset}\n`);
     } else {
-        console.log(`\n${colors.yellow}⚠️  Some tests failed. Please review the errors above.${colors.reset}\n`);
+        console.log(`\n${colors.yellow}Some tests failed. Please review the errors above.${colors.reset}\n`);
     }
     
     process.exit(failed > 0 ? 1 : 0);
@@ -327,7 +327,7 @@ async function checkServer() {
             return true;
         }
     } catch (error) {
-        console.log(`${colors.red}❌ Server not running at ${API_URL}${colors.reset}`);
+        console.log(`${colors.red}FAIL: Server not running at ${API_URL}${colors.reset}`);
         console.log(`${colors.yellow}Please start the server first: npm start${colors.reset}\n`);
         process.exit(1);
     }

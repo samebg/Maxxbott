@@ -396,7 +396,7 @@
             modes: {
                 support: {
                     name: 'Customer Support',
-                    welcomeMessage: `👋 Welcome to TechStore Support! I'm here to help with:
+                    welcomeMessage: `Welcome to TechStore Support! I'm here to help with:
 • Store hours and location
 • Returns and refunds  
 • Shipping information
@@ -413,7 +413,7 @@ How can I assist you today?`,
                 },
                 study: {
                     name: 'Study Buddy',
-                    welcomeMessage: `👋 Hey there, study buddy! I'm here to help you learn programming.
+                    welcomeMessage: `Hey there, study buddy! I'm here to help you learn programming.
 
 I can explain:
 • JavaScript fundamentals
@@ -588,12 +588,12 @@ What would you like to learn about?`,
             const lowerMessage = message.toLowerCase().trim();
             
             if (lowerMessage === '/help' || lowerMessage === 'help') {
-                return `🤖 Available commands:
+                return `Available commands:
 • /help - Show this help message
 • /clear - Clear conversation history
 • /examples - Show example questions
 
-💡 Tip: Use the quick reply buttons below for common questions!`;
+Tip: Use the quick reply buttons below for common questions!`;
             }
             
             if (lowerMessage === '/clear') {
@@ -697,7 +697,7 @@ What would you like to learn about?`,
         init();
 
         // Log session info for debugging
-        console.log('🤖 Chatbot initialized');
+        console.log('Chatbot initialized');
         console.log('Session ID:', sessionId);
         console.log('API URL:', API_BASE_URL);
     </script>

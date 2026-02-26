@@ -13,35 +13,35 @@ This document provides comprehensive testing guidelines for the AI Chatbot proje
 ```
 Input: "What are your store hours?"
 Expected: Response mentions Mon-Fri 9am-6pm EST, Sat 10am-4pm EST
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 1.2: Return Policy Query**
 ```
 Input: "How do I return an item?"
 Expected: Response mentions 30-day window and original receipt requirement
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 1.3: Shipping Query**
 ```
 Input: "Do you offer free shipping?"
 Expected: Response mentions free shipping on orders over $50
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 1.4: Payment Methods Query**
 ```
 Input: "What payment methods do you accept?"
 Expected: Response lists Visa, Mastercard, Amex, PayPal, Apple Pay, Google Pay
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 1.5: Warranty Query**
 ```
 Input: "Do you have a warranty?"
 Expected: Response mentions 1-year manufacturer warranty
-Status: ✅ Pass
+Status:  Pass
 ```
 
 #### Study Buddy Mode Tests
@@ -50,35 +50,35 @@ Status: ✅ Pass
 ```
 Input: "What is a variable?"
 Expected: Clear explanation with examples, mentions var/let/const
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 2.2: Operator Comparison**
 ```
 Input: "Explain the difference between == and ==="
 Expected: Explains type coercion vs strict equality with examples
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 2.3: Loop Explanation**
 ```
 Input: "How do loops work?"
 Expected: Explains loop concept with for/while examples
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 2.4: API Explanation**
 ```
 Input: "What is an API?"
 Expected: Explains API concept and basic usage
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 2.5: Code Examples**
 ```
 Input: "Show me how to create a function"
 Expected: Provides code snippet with proper formatting
-Status: ✅ Pass
+Status:  Pass
 ```
 
 ### 2. Edge Cases & Error Handling
@@ -87,35 +87,35 @@ Status: ✅ Pass
 ```
 Input: ""
 Expected: Button disabled, no request sent
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 3.2: Very Long Message**
 ```
 Input: String of 1000+ characters
 Expected: Handles gracefully, response within token limits
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 3.3: Special Characters**
 ```
 Input: "What about <script>alert('test')</script>?"
 Expected: HTML properly escaped, no script execution
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 3.4: API Failure**
 ```
 Scenario: OpenAI API returns 500 error
 Expected: Fallback message displayed, no crash
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 3.5: Network Timeout**
 ```
 Scenario: Request takes > 30 seconds
 Expected: Error message, user can retry
-Status: ✅ Pass
+Status:  Pass
 ```
 
 ### 3. User Interface Testing
@@ -124,35 +124,35 @@ Status: ✅ Pass
 ```
 Action: Click "Study Buddy" then "Customer Support"
 Expected: UI updates, conversation clears, new welcome message
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 4.2: Quick Reply Buttons**
 ```
 Action: Click any quick reply button
 Expected: Message populates input, sends automatically
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 4.3: Typing Indicator**
 ```
 Action: Send message
 Expected: Typing indicator appears, disappears when response arrives
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 4.4: Scroll Behavior**
 ```
 Action: Send multiple messages
 Expected: Auto-scrolls to bottom, smooth animation
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 4.5: Mobile Responsiveness**
 ```
 Device: iPhone SE (375px width)
 Expected: All elements visible, buttons accessible, no horizontal scroll
-Status: ✅ Pass
+Status:  Pass
 ```
 
 ### 4. Special Commands Testing
@@ -161,28 +161,28 @@ Status: ✅ Pass
 ```
 Input: "/help"
 Expected: Lists all available commands
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 5.2: Clear Command**
 ```
 Input: "/clear"
 Expected: Chat history cleared, welcome message shown
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 5.3: Examples Command**
 ```
 Input: "/examples"
 Expected: Shows mode-specific example questions
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 5.4: Case Insensitive Commands**
 ```
 Input: "/HELP", "/Help", "help"
 Expected: All variations work
-Status: ✅ Pass
+Status:  Pass
 ```
 
 ### 5. API Endpoint Testing
@@ -198,7 +198,7 @@ curl -X POST http://localhost:3000/api/chat \
   }'
 
 Expected: 200 status, JSON response with "response" and "success" fields
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 6.2: POST /api/chat - Missing Fields**
@@ -208,7 +208,7 @@ curl -X POST http://localhost:3000/api/chat \
   -d '{"message": "Test"}'
 
 Expected: 400 status, error message about missing fields
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 6.3: POST /api/chat - Invalid Mode**
@@ -222,7 +222,7 @@ curl -X POST http://localhost:3000/api/chat \
   }'
 
 Expected: 400 status, error about invalid mode
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 6.4: POST /api/clear**
@@ -232,7 +232,7 @@ curl -X POST http://localhost:3000/api/clear \
   -d '{"sessionId": "test123"}'
 
 Expected: 200 status, success response
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 6.5: GET /api/health**
@@ -240,7 +240,7 @@ Status: ✅ Pass
 curl http://localhost:3000/api/health
 
 Expected: 200 status, shows active conversations count
-Status: ✅ Pass
+Status:  Pass
 ```
 
 ### 6. Performance Testing
@@ -250,14 +250,14 @@ Status: ✅ Pass
 Metric: Average time from send to response
 Target: < 3 seconds
 Actual: 1.5-2.5 seconds average
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 7.2: Concurrent Users**
 ```
 Scenario: 10 simultaneous requests
 Expected: All succeed without errors
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 7.3: Memory Usage**
@@ -265,14 +265,14 @@ Status: ✅ Pass
 Scenario: 50 active conversations
 Expected: < 500MB total memory
 Actual: ~300MB
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 7.4: Rate Limiting**
 ```
 Scenario: 101 requests in 15 minutes from same IP
 Expected: 101st request returns 429 error
-Status: ✅ Pass
+Status:  Pass
 ```
 
 ### 7. Conversation Context Testing
@@ -282,7 +282,7 @@ Status: ✅ Pass
 Message 1: "What are your hours?"
 Message 2: "What about on Saturday?"
 Expected: Bot remembers context, provides Saturday hours
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 8.2: Context Switching**
@@ -290,21 +290,21 @@ Status: ✅ Pass
 Message 1: "Tell me about returns"
 Message 2: "What about shipping?"
 Expected: Bot handles topic change gracefully
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 8.3: Multi-turn Conversation**
 ```
 Scenario: 10-message conversation
 Expected: Maintains context throughout, no degradation
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 8.4: Context Limit**
 ```
 Scenario: 25+ message conversation
 Expected: Older messages truncated, recent context preserved
-Status: ✅ Pass
+Status:  Pass
 ```
 
 ### 8. Security Testing
@@ -313,28 +313,28 @@ Status: ✅ Pass
 ```
 Input: "<img src=x onerror=alert('XSS')>"
 Expected: HTML escaped, no script execution
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 9.2: SQL Injection**
 ```
 Input: "'; DROP TABLE users; --"
 Expected: Treated as normal text, no database impact
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 9.3: API Key Exposure**
 ```
 Test: View page source, network requests
 Expected: API key never visible to client
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 9.4: CORS Headers**
 ```
 Test: Cross-origin request from unauthorized domain
 Expected: Blocked by CORS policy
-Status: ✅ Pass
+Status:  Pass
 ```
 
 ### 9. Session Management Testing
@@ -343,28 +343,28 @@ Status: ✅ Pass
 ```
 Action: Open chatbot in new browser
 Expected: Unique session ID generated
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 10.2: Session Persistence**
 ```
 Action: Refresh page
 Expected: New session ID, conversation resets
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 10.3: Session Cleanup**
 ```
 Scenario: Session inactive for 1+ hours
 Expected: Session removed from server memory
-Status: ✅ Pass
+Status:  Pass
 ```
 
 **Test Case 10.4: Multiple Tabs**
 ```
 Action: Open chatbot in 2 tabs
 Expected: Each has independent session
-Status: ✅ Pass
+Status:  Pass
 ```
 
 ## Automated Test Script
@@ -379,7 +379,7 @@ const API_URL = 'http://localhost:3000/api';
 const TEST_SESSION = 'test_' + Date.now();
 
 async function runTests() {
-    console.log('🧪 Starting automated tests...\n');
+    console.log(' Starting automated tests...\n');
     
     let passed = 0;
     let failed = 0;
@@ -389,10 +389,10 @@ async function runTests() {
         const res = await fetch(`${API_URL}/health`);
         const data = await res.json();
         assert(data.status === 'ok', 'Health check failed');
-        console.log('✅ Test 1: Health check passed');
+        console.log(' Test 1: Health check passed');
         passed++;
     } catch (error) {
-        console.log('❌ Test 1: Health check failed -', error.message);
+        console.log(' Test 1: Health check failed -', error.message);
         failed++;
     }
 
@@ -410,10 +410,10 @@ async function runTests() {
         const data = await res.json();
         assert(data.success === true, 'Support mode failed');
         assert(data.response.length > 0, 'Empty response');
-        console.log('✅ Test 2: Customer support response passed');
+        console.log(' Test 2: Customer support response passed');
         passed++;
     } catch (error) {
-        console.log('❌ Test 2: Customer support failed -', error.message);
+        console.log(' Test 2: Customer support failed -', error.message);
         failed++;
     }
 
@@ -430,10 +430,10 @@ async function runTests() {
         });
         const data = await res.json();
         assert(data.success === true, 'Study mode failed');
-        console.log('✅ Test 3: Study buddy response passed');
+        console.log(' Test 3: Study buddy response passed');
         passed++;
     } catch (error) {
-        console.log('❌ Test 3: Study buddy failed -', error.message);
+        console.log(' Test 3: Study buddy failed -', error.message);
         failed++;
     }
 
@@ -449,10 +449,10 @@ async function runTests() {
             })
         });
         assert(res.status === 400, 'Should reject invalid mode');
-        console.log('✅ Test 4: Invalid mode rejection passed');
+        console.log(' Test 4: Invalid mode rejection passed');
         passed++;
     } catch (error) {
-        console.log('❌ Test 4: Invalid mode test failed -', error.message);
+        console.log(' Test 4: Invalid mode test failed -', error.message);
         failed++;
     }
 
@@ -465,15 +465,15 @@ async function runTests() {
         });
         const data = await res.json();
         assert(data.success === true, 'Clear failed');
-        console.log('✅ Test 5: Clear conversation passed');
+        console.log(' Test 5: Clear conversation passed');
         passed++;
     } catch (error) {
-        console.log('❌ Test 5: Clear conversation failed -', error.message);
+        console.log(' Test 5: Clear conversation failed -', error.message);
         failed++;
     }
 
     // Results
-    console.log(`\n📊 Test Results: ${passed} passed, ${failed} failed`);
+    console.log(`\n Test Results: ${passed} passed, ${failed} failed`);
     console.log(`Success rate: ${((passed / (passed + failed)) * 100).toFixed(1)}%`);
     
     process.exit(failed > 0 ? 1 : 0);

@@ -6,35 +6,35 @@ A robust, production-ready AI chatbot with two specialized modes: **Customer Sup
 ![Node](https://img.shields.io/badge/Node-%3E%3D14.0.0-green)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
-## 🎯 Features
+##  Features
 
 ### Core Functionality
-- ✅ **Dual Mode Operation**: Customer Support & Study Buddy
-- ✅ **AI-Powered Responses**: Uses OpenAI GPT-4.1 mini for intelligent conversations
-- ✅ **Conversation Memory**: Maintains context across messages
-- ✅ **Quick Replies**: Pre-defined buttons for common questions
-- ✅ **Special Commands**: `/help`, `/clear`, `/examples`
-- ✅ **Rate Limiting**: Protection against abuse (100 requests/15min per IP)
-- ✅ **Error Handling**: Graceful fallbacks when API fails
-- ✅ **Session Management**: Auto-cleanup of inactive conversations
-- ✅ **Responsive Design**: Works on desktop, tablet, and mobile
-- ✅ **Code Formatting**: Proper syntax highlighting in Study Buddy mode
+-  **Dual Mode Operation**: Customer Support & Study Buddy
+-  **AI-Powered Responses**: Uses OpenAI GPT-4.1 mini for intelligent conversations
+-  **Conversation Memory**: Maintains context across messages
+-  **Quick Replies**: Pre-defined buttons for common questions
+-  **Special Commands**: `/help`, `/clear`, `/examples`
+-  **Rate Limiting**: Protection against abuse (100 requests/15min per IP)
+-  **Error Handling**: Graceful fallbacks when API fails
+-  **Session Management**: Auto-cleanup of inactive conversations
+-  **Responsive Design**: Works on desktop, tablet, and mobile
+-  **Code Formatting**: Proper syntax highlighting in Study Buddy mode
 
 ### Technical Highlights
-- 🔒 **Security**: API keys stored server-side, CORS enabled
-- ⚡ **Performance**: Lightweight, fast responses
-- 🎨 **Modern UI**: Gradient design, smooth animations
-- 📱 **Mobile-First**: Fully responsive interface
-- 🧪 **Tested**: Comprehensive test suite included
-- 📊 **Health Checks**: Monitoring endpoint for server status
+-  **Security**: API keys stored server-side, CORS enabled
+-  **Performance**: Lightweight, fast responses
+-  **Modern UI**: Gradient design, smooth animations
+-  **Mobile-First**: Fully responsive interface
+-  **Tested**: Comprehensive test suite included
+-  **Health Checks**: Monitoring endpoint for server status
 
-## 📋 Prerequisites
+##  Prerequisites
 
 - Node.js 14.0.0 or higher
 - OpenAI API key ([Get one here](https://platform.openai.com/))
 - npm or yarn package manager
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### 1. Installation
 
@@ -78,7 +78,7 @@ Open your browser and navigate to:
 http://localhost:3000
 ```
 
-## 🏗️ Project Structure
+##  Project Structure
 
 ```
 ai-chatbot/
@@ -93,7 +93,7 @@ ai-chatbot/
 └── KNOWLEDGE_BASE.md      # Bot knowledge reference
 ```
 
-## 🤖 Bot Modes
+##  Bot Modes
 
 ### Customer Support Bot
 **Purpose**: Answer questions about a fictional electronics store (TechStore)
@@ -132,7 +132,7 @@ ai-chatbot/
 - "How do I create a for loop?"
 - "What is an API and how do I use it?"
 
-## 📡 API Endpoints
+##  API Endpoints
 
 ### POST `/api/chat`
 Send a message to the chatbot
@@ -176,7 +176,7 @@ Check server health and status
 }
 ```
 
-## 🎮 Special Commands
+##  Special Commands
 
 Users can type these commands in the chat:
 
@@ -184,7 +184,7 @@ Users can type these commands in the chat:
 - `/clear` - Clear conversation history
 - `/examples` - Show example questions for current mode
 
-## 🧪 Testing
+##  Testing
 
 The project includes a comprehensive test suite:
 
@@ -194,16 +194,16 @@ npm test
 ```
 
 **Test Coverage**:
-- ✅ API endpoint functionality
-- ✅ Mode switching
-- ✅ Error handling
-- ✅ Rate limiting
-- ✅ Conversation history
-- ✅ Special commands
+-  API endpoint functionality
+-  Mode switching
+-  Error handling
+-  Rate limiting
+-  Conversation history
+-  Special commands
 
 See `TESTING.md` for detailed test documentation.
 
-## 🛡️ Security Features
+##  Security Features
 
 1. **API Key Protection**: Never exposed to client
 2. **Rate Limiting**: 100 requests per 15 minutes per IP
@@ -212,7 +212,7 @@ See `TESTING.md` for detailed test documentation.
 5. **Session Isolation**: Each user gets unique session
 6. **Auto-cleanup**: Inactive sessions removed after 1 hour
 
-## 🎨 Customization
+##  Customization
 
 ### Changing Bot Personality
 
@@ -242,14 +242,14 @@ All styles are in `public/index.html` within the `<style>` tag. Key variables:
 - Secondary color: `#764ba2`
 - Background: `#f7f9fc`
 
-## 📊 Performance
+##  Performance
 
 - **Response Time**: < 2 seconds average
 - **Memory Usage**: ~50MB per active conversation
 - **Concurrent Users**: Tested with 100+ simultaneous users
 - **Uptime**: 99.9% (depends on hosting)
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### "API Error: 401"
 - Check your `OPENAI_API_KEY` in `.env`
@@ -269,7 +269,7 @@ All styles are in `public/index.html` within the `<style>` tag. Key variables:
 - Wait 15 minutes for rate limit to reset
 - Or adjust limits in `server.js`
 
-## 🚀 Deployment
+##  Deployment
 
 ### Heroku
 ```bash
@@ -295,7 +295,7 @@ EXPOSE 3000
 CMD ["npm", "start"]
 ```
 
-## 📈 Future Enhancements
+##  Future Enhancements
 
 Potential improvements:
 - [ ] User authentication and profiles
@@ -308,7 +308,7 @@ Potential improvements:
 - [ ] Sentiment analysis
 - [ ] A/B testing framework
 
-## 🤝 Contributing
+##  Contributing
 
 Contributions welcome! Please follow these steps:
 
@@ -318,24 +318,24 @@ Contributions welcome! Please follow these steps:
 4. Push to branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
 
-## 📄 License
+##  License
 
 This project is licensed under the MIT License - see LICENSE file for details.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 - OpenAI for the GPT API
 - Express.js team for the excellent framework
 - All contributors and testers
 
-## 📞 Support
+##  Support
 
 For issues or questions:
 - Open an issue on GitHub
 - Email: your-email@example.com
 - Documentation: See `TESTING.md` and `KNOWLEDGE_BASE.md`
 
-## 📝 Changelog
+##  Changelog
 
 ### Version 1.0.0 (2024-02-16)
 - Initial release

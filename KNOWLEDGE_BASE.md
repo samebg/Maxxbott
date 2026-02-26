@@ -2,7 +2,7 @@
 
 This document contains the complete knowledge base for both chatbot modes.
 
-## 📦 Customer Support Bot Knowledge Base
+##  Customer Support Bot Knowledge Base
 
 ### Store Information
 
@@ -156,7 +156,7 @@ This document contains the complete knowledge base for both chatbot modes.
 
 ---
 
-## 📚 Study Buddy Bot Knowledge Base
+##  Study Buddy Bot Knowledge Base
 
 ### JavaScript Fundamentals
 
@@ -525,7 +525,7 @@ function buggyFunction() {
 
 ---
 
-## 🔄 Updating the Knowledge Base
+##  Updating the Knowledge Base
 
 When updating this knowledge base:
 

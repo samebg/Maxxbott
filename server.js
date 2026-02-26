@@ -221,9 +221,9 @@ async function getAIResponse(history, mode) {
 
 // Start server
 app.listen(PORT, () => {
-    console.log(`🤖 Chatbot server running on http://localhost:${PORT}`);
-    console.log(`📊 Health check: http://localhost:${PORT}/api/health`);
-    console.log(`💬 Active conversations will be cleaned up after 1 hour of inactivity`);
+    console.log(`Chatbot server running on http://localhost:${PORT}`);
+    console.log(`Health check: http://localhost:${PORT}/api/health`);
+    console.log(`Active conversations will be cleaned up after 1 hour of inactivity`);
 });
 
 module.exports = app;

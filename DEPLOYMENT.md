@@ -2,7 +2,7 @@
 
 This guide covers deploying the AI Chatbot to various platforms.
 
-## 🚀 Quick Deploy Options
+##  Quick Deploy Options
 
 ### Option 1: Heroku (Recommended for Beginners)
 
@@ -228,7 +228,7 @@ sudo systemctl restart nginx
 
 ---
 
-## 🐳 Docker Deployment
+##  Docker Deployment
 
 ### Create Dockerfile
 
@@ -277,7 +277,7 @@ docker-compose up -d
 
 ---
 
-## 🔒 Security Best Practices
+##  Security Best Practices
 
 ### 1. Environment Variables
 - Never commit `.env` file
@@ -305,7 +305,7 @@ docker-compose up -d
 
 ---
 
-## 📊 Monitoring
+##  Monitoring
 
 ### Application Monitoring
 
@@ -334,7 +334,7 @@ The `/api/health` endpoint can be monitored by:
 
 ---
 
-## 🔧 Environment-Specific Configurations
+##  Environment-Specific Configurations
 
 ### Development
 ```env
@@ -354,7 +354,7 @@ RATE_LIMIT_MAX_REQUESTS=100
 
 ---
 
-## 🚨 Troubleshooting Deployment
+##  Troubleshooting Deployment
 
 ### "Module not found" errors
 ```bash
@@ -386,7 +386,7 @@ npm install
 
 ---
 
-## 🎯 Performance Optimization
+##  Performance Optimization
 
 ### 1. Enable Compression
 
@@ -420,7 +420,7 @@ For high traffic, consider:
 
 ---
 
-## 📈 Scaling
+##  Scaling
 
 ### Horizontal Scaling
 
@@ -438,7 +438,7 @@ Upgrade instance size:
 
 ---
 
-## 🔄 CI/CD Pipeline
+##  CI/CD Pipeline
 
 ### GitHub Actions Example
 
@@ -479,7 +479,7 @@ jobs:
 
 ---
 
-## 📞 Support
+##  Support
 
 If you encounter deployment issues:
 
