@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot - Customer Support & Study Buddy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 800px;
+            height: 90vh;
+            max-height: 700px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 8px;
+        }
+
+        .mode-btn {
+            padding: 8px 16px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .mode-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f7f9fc;
+        }
+
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message.system .message-content {
+            background: #e3f2fd;
+            color: #1976d2;
+            max-width: 100%;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Code formatting in messages */
+        .message-content code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        .message.user .message-content code {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .message-content pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 8px 0;
+        }
+
+        .message-content pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: fit-content;
+            margin: 0 20px 16px 20px;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #667eea;
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        .quick-replies {
+            padding: 0 20px 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: #f7f9fc;
+        }
+
+        .quick-reply-btn {
+            padding: 8px 14px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .quick-reply-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .input-container {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 12px;
+        }
+
+        #userInput {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 24px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        #userInput:focus {
+            border-color: #667eea;
+        }
+
+        #sendBtn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+            font-family: inherit;
+        }
+
+        #sendBtn:hover:not(:disabled) {
+            transform: scale(1.05);
+        }
+
+        #sendBtn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 20px;
+            border-left: 4px solid #c62828;
+            animation: slideIn 0.3s ease;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 12px 20px;
+            border-left: 4px solid #2e7d32;
+            animation: slideIn 0.3s ease;
+        }
+
+        /* Scrollbar styling */
+        .chat-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                height: 100vh;
+                max-height: 100vh;
+                border-radius: 0;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 12px;
+                align-items: stretch;
+            }
+
+            .header h1 {
+                font-size: 1.2rem;
+                text-align: center;
+            }
+
+            .mode-selector {
+                justify-content: center;
+            }
+
+            .mode-btn {
+                flex: 1;
+                padding: 8px 12px;
+                font-size: 0.8rem;
+            }
+
+            .message-content {
+                max-width: 85%;
+            }
+
+            .quick-replies {
+                padding: 0 12px 12px;
+            }
+
+            .quick-reply-btn {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>AI Chatbot Assistant</h1>
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="support">Customer Support</button>
+                <button class="mode-btn" data-mode="study">Study Buddy</button>
+            </div>
+        </div>
+
+        <div class="chat-container" id="chatContainer">
+            <!-- Messages will be added here -->
+        </div>
+
+        <div class="quick-replies" id="quickReplies">
+            <!-- Quick reply buttons will be added here -->
+        </div>
+
+        <div class="typing-indicator" id="typingIndicator">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="input-container">
+            <input 
+                type="text" 
+                id="userInput" 
+                placeholder="Type your message..." 
+                autocomplete="off"
+            >
+            <button id="sendBtn">Send</button>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const API_BASE_URL = window.location.hostname === 'localhost' 
+            ? 'http://localhost:3000/api'
+            : '/api';
+
+        const CONFIG = {
+            modes: {
+                support: {
+                    name: 'Customer Support',
+                    welcomeMessage: `👋 Welcome to TechStore Support! I'm here to help with:
+• Store hours and location
+• Returns and refunds  
+• Shipping information
+• Payment methods
+• Product questions
+
+How can I assist you today?`,
+                    quickReplies: [
+                        'Store hours?',
+                        'Return policy?',
+                        'Shipping info?',
+                        'Payment methods?'
+                    ]
+                },
+                study: {
+                    name: 'Study Buddy',
+                    welcomeMessage: `👋 Hey there, study buddy! I'm here to help you learn programming.
+
+I can explain:
+• JavaScript fundamentals
+• Loops, conditionals, and functions
+• Working with APIs
+• DOM manipulation
+• And much more!
+
+What would you like to learn about?`,
+                    quickReplies: [
+                        'What is a variable?',
+                        'Explain == vs ===',
+                        'How do loops work?',
+                        'What is an API?'
+                    ]
+                }
+            }
+        };
+
+        // State
+        let currentMode = 'support';
+        let isProcessing = false;
+        let sessionId = generateSessionId();
+
+        // DOM Elements
+        const chatContainer = document.getElementById('chatContainer');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const quickRepliesContainer = document.getElementById('quickReplies');
+        const modeBtns = document.querySelectorAll('.mode-btn');
+
+        // Initialize
+        function init() {
+            addMessage('bot', CONFIG.modes[currentMode].welcomeMessage, true);
+            updateQuickReplies();
+            setupEventListeners();
+        }
+
+        function generateSessionId() {
+            return 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function setupEventListeners() {
+            sendBtn.addEventListener('click', handleSend);
+            
+            userInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter' && !isProcessing) {
+                    handleSend();
+                }
+            });
+
+            modeBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const mode = btn.dataset.mode;
+                    switchMode(mode);
+                });
+            });
+        }
+
+        async function switchMode(mode) {
+            if (mode === currentMode) return;
+            
+            currentMode = mode;
+            
+            // Clear conversation on server
+            try {
+                await fetch(`${API_BASE_URL}/clear`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId })
+                });
+            } catch (error) {
+                console.error('Failed to clear conversation:', error);
+            }
+            
+            // Generate new session ID
+            sessionId = generateSessionId();
+            
+            // Update UI
+            modeBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.mode === mode);
+            });
+
+            chatContainer.innerHTML = '';
+            addMessage('bot', CONFIG.modes[currentMode].welcomeMessage, true);
+            updateQuickReplies();
+        }
+
+        function updateQuickReplies() {
+            const replies = CONFIG.modes[currentMode].quickReplies;
+            quickRepliesContainer.innerHTML = replies.map(reply => 
+                `<button class="quick-reply-btn">${escapeHtml(reply)}</button>`
+            ).join('');
+
+            // Add event listeners to new buttons
+            document.querySelectorAll('.quick-reply-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    userInput.value = btn.textContent;
+                    handleSend();
+                });
+            });
+        }
+
+        async function handleSend() {
+            const message = userInput.value.trim();
+            if (!message || isProcessing) return;
+
+            // Check for special commands
+            const commandResponse = handleSpecialCommands(message);
+            if (commandResponse) {
+                addMessage('system', commandResponse);
+                userInput.value = '';
+                return;
+            }
+
+            // Add user message
+            addMessage('user', message);
+            userInput.value = '';
+            isProcessing = true;
+            sendBtn.disabled = true;
+
+            // Show typing indicator
+            typingIndicator.classList.add('active');
+            scrollToBottom();
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message,
+                        mode: currentMode,
+                        sessionId
+                    })
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                // Hide typing indicator
+                typingIndicator.classList.remove('active');
+                
+                // Add bot response with formatting
+                addMessage('bot', data.response);
+
+            } catch (error) {
+                console.error('Error:', error);
+                typingIndicator.classList.remove('active');
+                
+                const errorMessage = currentMode === 'support'
+                    ? "I apologize, but I'm having trouble connecting. Please try again or email support@techstore.com"
+                    : "I'm having connection issues. While I reconnect, try MDN Web Docs or JavaScript.info!";
+                
+                addMessage('bot', errorMessage);
+                showNotification(error.message, 'error');
+                
+            } finally {
+                isProcessing = false;
+                sendBtn.disabled = false;
+                userInput.focus();
+            }
+        }
+
+        function handleSpecialCommands(message) {
+            const lowerMessage = message.toLowerCase().trim();
+            
+            if (lowerMessage === '/help' || lowerMessage === 'help') {
+                return `🤖 Available commands:
+• /help - Show this help message
+• /clear - Clear conversation history
+• /examples - Show example questions
+
+💡 Tip: Use the quick reply buttons below for common questions!`;
+            }
+            
+            if (lowerMessage === '/clear') {
+                fetch(`${API_BASE_URL}/clear`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sessionId })
+                }).catch(console.error);
+                
+                sessionId = generateSessionId();
+                chatContainer.innerHTML = '';
+                addMessage('bot', CONFIG.modes[currentMode].welcomeMessage, true);
+                showNotification('Conversation cleared!', 'success');
+                return null;
+            }
+            
+            if (lowerMessage === '/examples') {
+                const examples = currentMode === 'support' 
+                    ? `📝 Example questions for Customer Support:
+• "What are your store hours?"
+• "How do I return an item?"
+• "Do you offer free shipping?"
+• "What payment methods do you accept?"
+• "Do you have a warranty on laptops?"
+• "Can I track my order?"
+• "How long does shipping take?"`
+                    : `📝 Example questions for Study Buddy:
+• "What is a variable?"
+• "Explain the difference between == and ==="
+• "How do I create a for loop?"
+• "What is an API and how do I use it?"
+• "How do arrow functions work?"
+• "What's the difference between let and const?"
+• "How do I manipulate the DOM?"`;
+                return examples;
+            }
+            
+            return null;
+        }
+
+        function addMessage(type, content, isSystem = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isSystem ? 'system' : type}`;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'message-content';
+            
+            // Format the message content (handle code blocks, etc.)
+            contentDiv.innerHTML = formatMessage(content);
+            
+            messageDiv.appendChild(contentDiv);
+            chatContainer.appendChild(messageDiv);
+            
+            scrollToBottom();
+        }
+
+        function formatMessage(text) {
+            // Escape HTML first
+            let formatted = escapeHtml(text);
+            
+            // Format code blocks (```code```)
+            formatted = formatted.replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>');
+            
+            // Format inline code (`code`)
+            formatted = formatted.replace(/`([^`]+)`/g, '<code>$1</code>');
+            
+            // Format bold (**text** or __text__)
+            formatted = formatted.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            formatted = formatted.replace(/__([^_]+)__/g, '<strong>$1</strong>');
+            
+            // Format italic (*text* or _text_)
+            formatted = formatted.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+            formatted = formatted.replace(/_([^_]+)_/g, '<em>$1</em>');
+            
+            return formatted;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showNotification(message, type = 'error') {
+            const notificationDiv = document.createElement('div');
+            notificationDiv.className = `${type}-message`;
+            notificationDiv.textContent = type === 'error' ? `⚠️ ${message}` : `✓ ${message}`;
+            chatContainer.appendChild(notificationDiv);
+            
+            setTimeout(() => notificationDiv.remove(), 5000);
+            scrollToBottom();
+        }
+
+        function scrollToBottom() {
+            setTimeout(() => {
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 100);
+        }
+
+        // Initialize the chatbot
+        init();
+
+        // Log session info for debugging
+        console.log('🤖 Chatbot initialized');
+        console.log('Session ID:', sessionId);
+        console.log('API URL:', API_BASE_URL);
+    </script>
+</body>
+</html>
